@@ -1,0 +1,72 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    color: #F02167; 
+    background-color: #7e7eff;
+}
+
+header {
+    color: #871080;
+    padding: 1rem;
+}
+
+h1 {
+    font-family: 'Courier New', Courier, monospace;
+    color: #ffbf6d;
+    letter-spacing: 2px;
+}
+
+main {
+    color: black;
+    display: grid;
+    gap: 1rem;
+}
+
+.panel {
+    color: black;
+    background-color: #94278d;
+    border: 2px solid #ffbf6d;
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.hidden {
+    display: none;
+}
+
+#lootRows {
+    display: contents;
+}
+
+.loot-table {
+    display: grid; 
+    grid-template-columns: 3fr 1fr 1fr 1fr;
+    gap: 0.5rem; align-items: center;
+}
+
+.loot-row {
+    display: contents;
+}
+
+.loot-header {
+    padding: 1rem;
+}
+
+.loot-cell {
+    padding: 1rem;
+}
+
+@media (min-width: 768px) {
+    main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .reflection {
+        grid-column: span 2;
+    }
+}

@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Fahad">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+  <link href= "css/style.css" rel= "stylesheet" type="text/css"/> 
+  <title>Dungeon Loot Splitter</title>
+</head>
+
+<body>
+    <header>
+        <h1>Dungeon Loot Splitter</h1>
+    </header>
+
+    <main>
+        <section class="panel">
+            <h2>Party Setup</h2>
+            <label for="partymembers">Number of Party Members: </label>
+            <input type="number" min="1" step="1" required id="partymembers" name="partyMembers">
+        </section>
+
+        <section class="panel">
+            <h2>Add Loot</h2>
+            <label for="LootName">Loot Name: </label>
+            <input type="text" id="LootName" name="lootName"
+               placeholder="Enter loot name here" required>
+            <label for="lootValue">Loot Value:</label>
+            <input type="number" min="0" step="0.01" id="lootValue"
+             name="LootValue" placeholder="Enter loot Value here" required>
+            <label for="lootQuantity"> Quantity: </label>
+            <input type="number" min="1" step="1" id="lootQuantity"
+            name="lootQuantity" placeholder="Enter item quantity" required>
+            <button type="button" id="addlootButton">Add Loot</button>
+            <div id="validationMessage"></div>
+        </section>
+
+        
+        <section class="panel">
+            <h2>Loot List</h2>
+
+            <div id="noLootMessage">No loot added.</div>
+
+            <div class="loot-table">
+                <div class="loot-header">Name</div>
+                <div class="loot-header">Value</div>
+                <div class="loot-header">Quantity</div>
+                <div class="loot-header">Remove</div>
+
+                <div id="lootRows"></div>
+            </div>
+
+            <div class="total-row" id="listTotalRow">
+                Total Loot: $<span id="totalLoot">0.00</span>
+            </div>
+        </section>
+
+
+        <section class="panel">
+            <h2>Split Loot</h2>
+            <button type="button" id="splitButton">Split Loot</button>
+
+            <div id="splitResults">
+                <div> Total Loot: $<span id="splitTotal">0.00</span></div>
+                <div> Loot Per Party Member: $<span id="lootPerMember">0.00</span></div>
+            </div>
+
+            <div id="splitMessage"></div>
+            <button type="button" id="resetButton">Reset All</button>
+        </section>
+
+        <section class="panel reflection">
+            <h2>Logic Explanation</h2>
+        </section>
+    </main>
+
+    <script type="text/javascript" src="js/script.js" defer></script>
+</body>
+</html>
