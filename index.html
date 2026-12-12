@@ -14,6 +14,9 @@
 <body>
     <header>
         <h1>Dungeon Loot Splitter</h1>
+        <button type="button" id="syncServer">Sync to Server</button>
+        <button type="button" id="loadServer">Load from Server</button>
+        <div id="syncMessage"></div>
     </header>
 
     <main>
@@ -21,6 +24,14 @@
             <h2>Party Setup</h2>
             <label for="partymembers">Number of Party Members: </label>
             <input type="number" min="1" step="1" required id="partymembers" name="partyMembers">
+
+            <div class="reset-area">
+            <br><br>
+            <br><br>
+            <br><br>
+            <br><br>
+            <button type="button" id="resetButton" class="reset-button">Reset All</button>
+            </div>
         </section>
 
         <section class="panel">
@@ -69,7 +80,6 @@
             </div>
 
             <div id="splitMessage"></div>
-            <button type="button" id="resetButton">Reset All</button>
         </section>
 
         <section class="panel reflection">

@@ -4,12 +4,13 @@
 }
 
 body {
-    color: #F02167; 
-    background-color: #7e7eff;
+    color: #f3ede2;
+    background-color: #0f0e11;
 }
 
 header {
-    color: #871080;
+    text-align: center;
+    color: #ff9e2c;
     padding: 1rem;
 }
 
@@ -26,11 +27,30 @@ main {
 }
 
 .panel {
-    color: black;
-    background-color: #94278d;
-    border: 2px solid #ffbf6d;
+    color: #f3ede2;
+    background-color: #1c1922;
+    border: 1px solid #5c3d1e;
+    border-top: 2px solid #ff9e2c;
     border-radius: 8px;
-    padding: 1rem;
+    padding: 1.25rem;
+}
+
+.panel input {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #4a3b32;
+    border-radius: 6px;
+    background-color: #121016;
+    color: #f3ede2;
+    font-size: 1rem;
+}
+
+.panel label {
+    display: block;
+    font-weight: bold;
+    color: #d8cfc0;
+    margin-top: 0.75rem;
+    margin-bottom: 0.3rem;
 }
 
 .hidden {
@@ -57,6 +77,40 @@ main {
 
 .loot-cell {
     padding: 1rem;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 0.65rem 1.1rem;
+    background-color:  #ff9e2c;
+    color: #140c05;
+
+
+}
+
+button:hover{
+    background-color: #ffb85c;
+}
+
+.btn-server {
+    background-color: #292330;
+    color: #ffd166;
+    border: 1px solid #ff9e2c;
+    margin-right: 0.5rem;
+}
+
+#resetbutton {
+    background-color: transparent;
+    color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+    margin-left: 0.5rem;
+    margin-top: 2.5em; 
+    padding-top: 1rem;
+}
+
+#resetbutton:hover {
+    background-color: rgba(255, 107, 107, 0.15);
 }
 
 @media (min-width: 768px) {

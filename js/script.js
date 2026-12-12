@@ -32,7 +32,17 @@ const totalLoot = document.getElementById("totalLoot");
 
 const resetButton = document.getElementById("resetButton");
 
+const syncButton = document.getElementById("syncServer");
+
+const loadButton = document.getElementById("loadServer");
+
+const syncMessage = document.getElementById("syncMessage");
+
 const STORAGE_KEY = "lootSplitterState";
+
+const STUDENT_ID = "fahadRajab";
+
+const SERVER_URL = "https://goldtop.hopto.org";
 
 let partySize = 1;
 
@@ -190,7 +200,7 @@ function restoreState()
     {
         try 
         {
-            const parsed = JSON.parse(localSave)
+            const parsed = JSON.parse(localSave);
 
             if (parsed !== null && typeof parsed === "object" && Array.isArray(parsed.loot))
             {
@@ -230,54 +240,126 @@ function resetAll()
     loot = [];
     partySize = 1;
     partyMembers.value = 1;
-    localStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(STORAGE_KEY);
     updateUI();
 }
 
-function syncToServer() {
-
+function syncToServer()
+{
     const payload = {
-        studentId: "yourID",
-        state: {
-            loot: loot,
-            partySize: partySize
-        }
+        studentId: STUDENT_ID,
+        state: { loot: loot, partySize: partySize }
     };
 
-    fetch("https://goldtop.hopto.org/save/yourID", {
+    fetch(SERVER_URL + "/save/" + STUDENT_ID, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json"
+
+         },
         body: JSON.stringify(payload)
     })
-    .then(response => response.json())
+    .then(response => {
+        if (!response.ok)
+        {
+            throw new Error("Server responded with status " + response.status);
+        }
+        return response.json();
+    })
     .then(data => {
-        // display success message
+        if (data.status === "saved")
+        {
+
+            syncMessage.innerText = "Success: your loot was saved to the server.";
+        }
+        else
+        {
+            syncMessage.innerText = "Error: the server did not confirm the save.";
+        }
     })
     .catch(error => {
-        // display error message
+        syncMessage.innerText = "Error: could not reach the server. " + error.message;
     });
 }
 
-function loadFromServer() {
-
-    fetch("https://goldtop.hopto.org/load/yourID")
-    .then(response => response.json())
+function loadFromServer()
+{
+    fetch(SERVER_URL + "/load/" + STUDENT_ID)
+    .then(response => {
+        if (!response.ok)
+        {
+            throw new Error("Server responded with status " + response.status);
+        }
+        return response.json();
+    })
     .then(data => {
+        if (data.studentId !== STUDENT_ID)
+        {
+            syncMessage.innerText = "Error: the response was for a different student";
+        }
+        else if (data.status === "empty")
+        {
+            syncMessage.innerText = "Info: no saved data was on the server";
+        }
+        else if (data.status === "loaded")
+        {
+            let passLoad = true;
 
-        if (data.status === "loaded") {
+            if (data.state === null || typeof data.state !== "object") 
+            {
+                passLoad = false;
+            }
+            else if (!Array.isArray(data.state.loot))
+            {
+                passLoad = false;
+            }
+            else if (!Number.isInteger(data.state.partySize) || data.state.partySize < 1)
+            {
+                passLoad = false;
+            }
+            else 
+            {
+                for (let i = 0; i < data.state.loot.length; i++)
+                {
+                    const item = data.state.loot[i];
 
-            // validate structure
-            // assign loot and partySize
-            // call saveState()
-            // call updateUI()
+                    if (item === null 
+                        || typeof item === "object"
+                        || typeof item.name === "string"
+                        || item.name.trim() !== ""
+                        || typeof item.value === "number"
+                        || Number.isFinite(item.value)
+                        || item.value >= 0
+                        || Number.isInteger(item.quantity)
+                        || item.quantity < 1)
+                    {
+                        passLoad = false;
+                    }
+                }
+            }
+            if (passLoad)
+            {
+                loot = data.state.loot;
+                partySize = data.state.partySize;
+                partyMembers.value = partySize;
 
+                saveState();
+                updateUI();
+                syncMessage.innerText = "Your loot was loaded into the server";
+            }
+            else 
+            {
+                syncMessage.innerText = "Error: server data is invalid nothing happened";
+            }
+        }
+        else 
+        {
+            syncMessage.innerText = "Error Unresponsive answer from server";
         }
     })
     .catch(error => {
-        // display error message
-    });
+        syncMessage.innerText = "Error: could not load from server. " + error.message;
+    });    
+
 }
 
 
@@ -296,6 +378,8 @@ partyMembers.addEventListener("input", function ()
     updateUI();
 });
 resetButton.addEventListener("click", resetAll);
+syncButton.addEventListener("click", syncToServer);
+loadButton.addEventListener("click", loadFromServer);
 
 restoreState();
 updateUI();
